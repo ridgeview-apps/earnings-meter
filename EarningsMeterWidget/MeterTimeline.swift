@@ -15,9 +15,6 @@ struct MeterTimeLineProvider: TimelineProvider {
     func placeholder(in context: Context) -> MeterTimeLineEntry {
         return .placeholder
     }
-
-    // Called when a user is previewing the widget in the widget gallery or when the widget is in a transient state
-    // (e.g. initial placement of the widget on screen)
     func getSnapshot(in context: Context, completion: @escaping (MeterTimeLineEntry) -> Void) {
         let snapshotEntry: MeterTimeLineEntry
         if context.isPreview {
@@ -28,20 +25,12 @@ struct MeterTimeLineProvider: TimelineProvider {
         completion(snapshotEntry)
     }
 
+    // WidgetKit limits how often it asks for a timeline, not how many entries one holds.
     // See: https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date
-    //
-    // Refreshes the widget by generating a timeline of events (i.e. points at which the widget will
-    // re-render itself). Note: Apple restricts the number of "refreshes" (i.e. how often the method below
-    // is called), NOT the number of timeline entries themselves.
-    //
     func getTimeline(in context: Context, completion: @escaping (Timeline<MeterTimeLineEntry>) -> Void) {
         var entries: [MeterTimeLineEntry] = []
         let now = Date.now
-
-        // 1. Generate a timeline entry for right now
         entries.append(makeTimeLineEntry(at: now))
-
-        // 2. Generate 30 timeline entries (next 15 minutes, 2 per minute)
         let thirtySeconds = 30
         let firstScheduledEntry = now.roundedUp(toNearestSeconds: thirtySeconds)
         let fifteenMinutes = 15 * 60
@@ -52,7 +41,7 @@ struct MeterTimeLineProvider: TimelineProvider {
             }
         }
 
-        let timeline = Timeline(entries: entries, policy: .atEnd)  // Request a new timeline after the last entry has fired
+        let timeline = Timeline(entries: entries, policy: .atEnd)
         completion(timeline)
     }
 

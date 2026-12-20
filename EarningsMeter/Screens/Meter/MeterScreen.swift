@@ -5,9 +5,6 @@ import Shared
 import SwiftUI
 
 struct MeterScreen: View {
-
-    // MARK: - Properties
-
     let style: MeterView.Style
 
     @Environment(\.clock) private var clock
@@ -21,8 +18,6 @@ struct MeterScreen: View {
     private var userPreferences: UserPreferences = .empty
 
     private var savedMeterSettings: MeterSettings? { userPreferences.meterSettings }
-
-    /// The date accumulated earnings count from: the one picked, or else today.
     private var earningsSinceDate: Date { selectedDate ?? Calendar.current.startOfDay(for: clock.now) }
 
     private var navigationTitle: LocalizedStringResource {
@@ -33,10 +28,6 @@ struct MeterScreen: View {
             L10n.earningsSinceNavigationTitle
         }
     }
-
-
-    // MARK: - Body
-
     var body: some View {
         ZStack {
             Color.adaptiveGreyOne
@@ -111,9 +102,6 @@ struct MeterScreen: View {
         }
     }
 }
-
-
-// MARK: - Previews
 #Preview {
     MeterScreen(
         style: .today

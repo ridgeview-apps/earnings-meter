@@ -1,9 +1,6 @@
 import PresentationViews
 import Shared
 import SwiftUI
-
-// MARK: - Settings button
-
 struct ToolbarSettingsButton: ToolbarContent {
 
     var placement: ToolbarItemPlacement = .automatic
@@ -16,9 +13,6 @@ struct ToolbarSettingsButton: ToolbarContent {
         }
     }
 }
-
-// MARK: - Info button
-
 struct ToolbarInfoButton: ToolbarContent {
 
     var placement: ToolbarItemPlacement = .automatic
@@ -31,9 +25,6 @@ struct ToolbarInfoButton: ToolbarContent {
         }
     }
 }
-
-// MARK: - Close button
-
 struct ToolbarCloseButton: ToolbarContent {
 
     typealias ShouldDismissHandler = () -> Bool
@@ -92,10 +83,6 @@ extension View {
         }
     }
 }
-
-
-// MARK: - ToolbarImageButton
-
 private struct ImageButton: View {
     let imageName: String
     let action: () -> Void

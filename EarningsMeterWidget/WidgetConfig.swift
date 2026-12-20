@@ -9,9 +9,6 @@ struct WidgetConfig {
 }
 
 private final class WidgetBundleLocator {}
-
-// MARK: - Instantiation
-
 extension WidgetConfig {
 
     @MainActor static let shared: WidgetConfig = {

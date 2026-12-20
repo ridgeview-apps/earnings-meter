@@ -15,10 +15,6 @@ struct AppConfig {
         return urlComponents.url ?? appStoreProductUrl
     }
 }
-
-
-// MARK: - Shared instance
-
 extension AppConfig {
 
     static let main: AppConfig = {
@@ -38,13 +34,10 @@ extension AppConfig {
 }
 
 
-// Default App Storage
-
 extension UserDefaults {
 
     @MainActor static let sharedTargetStorage: UserDefaults = {
         #if DEBUG
-            // UI tests start from the state they ask for, whatever an earlier run saved
             if let seed = UITestLaunch.configuration?.scenario.seed {
                 let defaults = UserDefaults.emptiedUITestSuite(named: "UITests")
                 seed.write(to: defaults)

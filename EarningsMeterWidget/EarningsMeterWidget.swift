@@ -69,7 +69,7 @@ struct MainWidgetView: View {
             case .accessoryRectangular:
                 lockScreenRectangularWidget
             case .accessoryInline:
-                EmptyView()  // Unsupported widget sizes
+                EmptyView()
             @unknown default:
                 EmptyView()
             }

@@ -64,10 +64,6 @@ struct RootScreen: View {
         .accessibilityIdentifier(AccessibilityID.Tab.accumulatedEarnings)
     }
 }
-
-
-// MARK: - Previews
-
 #Preview("Normal mode") {
     RootScreen()
         .previewWithUserPreferences(UserPreferencesStubs.nineToFiveMeter)
