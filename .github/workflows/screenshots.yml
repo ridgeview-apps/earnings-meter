@@ -1,8 +1,7 @@
 name: Screenshots
 
-# Generates the App Store screenshots and, with "upload" ticked, replaces the
-# App Store version's screenshots with them once approved. Download the
-# screenshots artifact from the run to check them before approving.
+# With "upload" ticked, download the screenshots artifact from the run to check
+# them before approving the upload.
 #
 # Uploads to the version App Store Connect is preparing, whichever branch it
 # runs on, so it can run on main. It fails if that version is in review.
@@ -11,7 +10,7 @@ name: Screenshots
 # Only the upload job gets the App Store Connect key.
 #
 # Each device generates on its own runner: a standard runner (3 cores, 7 GB)
-# froze when it started a second simulator (seen in tube-service). Each runner
+# froze when it started a second simulator. Each runner
 # also takes only 2 languages: memory runs low as a runner goes through
 # languages, and with all 6 an iPad run swapped until its 4th language's app
 # failed to launch. Only about 5 macOS jobs run at once, so one of the 6 waits,
