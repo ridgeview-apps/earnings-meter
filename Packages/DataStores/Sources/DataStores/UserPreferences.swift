@@ -22,8 +22,6 @@ public extension UserPreferences {
 }
 
 
-// MARK: - Codable
-
 extension UserPreferences: Codable {
 
     enum CodingKeys: CodingKey {
@@ -31,12 +29,8 @@ extension UserPreferences: Codable {
         case earningsSinceDate
     }
 
-    // N.B. Codable conformance needs to be implemented manually to play nicely with `RawRepresentable`
-    // and prevent infinite recursion.
-    //
-    // See:
-    // - https://stackoverflow.com/a/74191039
-    // - https://antran.app/2024/appstorage_codable/
+    // Manual `Codable`: the synthesized one recurses infinitely through `RawRepresentable`.
+    // See https://stackoverflow.com/a/74191039
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -50,8 +44,6 @@ extension UserPreferences: Codable {
         try container.encodeIfPresent(self.earningsSinceDate, forKey: .earningsSinceDate)
     }
 }
-
-// MARK: - RawRepresentable (@AppStorage)
 
 extension UserPreferences: RawRepresentable {
     public typealias RawValue = String

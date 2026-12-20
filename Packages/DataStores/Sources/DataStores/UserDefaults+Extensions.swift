@@ -7,8 +7,7 @@ public extension UserDefaults {
         case userPreferences
     }
 
-    // N.B. @AppStorage property wrapper is available from SwiftUI views and should be used whenever possible.
-    // This property is merely exposed for other scenarios where @AppStorage is more difficult to work with (e.g. widget timelines, SwiftUI Previews)
+    // Use `@AppStorage` (not this) in views; this is for widget timelines and previews.
 
     var userPreferences: UserPreferences? {
         get {

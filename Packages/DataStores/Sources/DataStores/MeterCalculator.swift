@@ -2,9 +2,6 @@ import Foundation
 import Models
 
 public struct MeterCalculator: Sendable {
-
-    // MARK: - Properties
-
     public let meterSettings: MeterSettings
     public let calendar: Calendar
 
@@ -41,21 +38,15 @@ public struct MeterCalculator: Sendable {
             assertionFailure("Invalid date range specified - cannot calculate an accumulated reading from \(sinceDate) until \(now)")
             return .notStarted
         }
-
-        // 1. Get the current daily reading
         let currentDailyReading = dailyReading(at: now)
-
-        // 2. Get the accumulated past earnings (years + days)
         var pastEarningsEndDate = calendar.startOfDay(for: now)
         if meterSettings.isOvernightWorker && calendar.secondsElapsedSinceStartOfDay(until: now) < midday {
             pastEarningsEndDate -= 12.hours
         }
 
-        let dateDiff = calendar.dateComponents([.year, .day], from: pastEarningsStartDate, to: pastEarningsEndDate)  // e.g. 1 Feb 2021 to 1 Aug 2023 => 2 years, 181  days
+        let dateDiff = calendar.dateComponents([.year, .day], from: pastEarningsStartDate, to: pastEarningsEndDate)
         let accumulatedYearsAmount = accumulatedEarnings(forYearsWorked: dateDiff.year)
         let accumulatedDaysAmount = accumulatedEarnings(forDaysWorked: dateDiff.day, before: pastEarningsEndDate)
-
-        // 3. Merge past & current earnings together
         let mergedReading = MeterReading.accumulated(
             amountEarned: accumulatedYearsAmount + accumulatedDaysAmount + currentDailyReading.amountEarned,
             status: currentDailyReading.status
