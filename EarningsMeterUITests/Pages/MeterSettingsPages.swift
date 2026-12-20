@@ -35,7 +35,6 @@ struct MeterSettingsPage: Page {
     }
 }
 
-/// The dialog asking whether to discard unsaved meter settings.
 struct DiscardChangesDialogPage: Page {
     let app: XCUIApplication
     var rootElement: XCUIElement { discardButton }

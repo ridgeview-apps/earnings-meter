@@ -1,7 +1,7 @@
 import Shared
 import XCTest
 
-/// Setting up the meter on a fresh install. The clock is fixed at 09:41, so the meter's amount is exact.
+/// The clock is fixed at 09:41, so the meter's amount is exact.
 final class OnboardingTests: UITestCase {
 
     private var configuration: EarningsMeterUITestLaunchConfiguration {
