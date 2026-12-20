@@ -1,6 +1,6 @@
 import Foundation
 
-public enum DateStubs {}  // Namespace
+public enum DateStubs {}
 
 public extension DateStubs {
     static let weekday_0200_London = Date.weekday(hour: 2, minute: 0, in: .london)

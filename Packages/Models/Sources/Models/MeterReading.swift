@@ -23,8 +23,6 @@ public struct MeterReading: Equatable, Sendable {
 }
 
 
-// MARK: - Instantiation
-
 public extension MeterReading {
     static let notStarted = MeterReading(amountEarned: 0, status: .notStarted)
 

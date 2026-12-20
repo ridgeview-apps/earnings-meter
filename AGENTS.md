@@ -7,6 +7,7 @@ Write self-documenting code. This applies to every file: Swift, Ruby, YAML, shel
 - **Explain in code first:** before writing a comment, try a clearer name, or extract the expression into an explaining variable, e.g. `let isStillProcessing = …`.
 - **Comment only what the code can't say:** a non-obvious *why*, a quirk of an external system, or an alternative that was rejected. Never restate what the code does.
 - **Keep it short:** a line or so, above the code it explains.
+- **Product and design reasons** go in [`Docs/decisions.md`](Docs/decisions.md), not in comments.
 
 ## UI Tests (EarningsMeterUITests)
 
