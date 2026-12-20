@@ -1,6 +1,4 @@
 import Foundation
-
-// MARK: - TimeInterval
 public extension TimeInterval {
 
     static func seconds(_ seconds: Int) -> TimeInterval {

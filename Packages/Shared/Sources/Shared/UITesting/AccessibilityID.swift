@@ -1,7 +1,5 @@
 import Foundation
 
-/// The accessibility identifiers UI tests find elements by. The app and PresentationViews set them and the UI tests
-/// query them, so both sides share one spelling.
 public enum AccessibilityID {
 
     /// On iPhone, the tab bar's buttons only get these once the selected tab first changes (seen on iOS 27), so UI
