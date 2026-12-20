@@ -2,9 +2,6 @@ import Models
 import SwiftUI
 
 public struct MeterProgressBarView: View {
-
-    // MARK: - Properties
-
     public let leftLabelText: String
     public let rightLabelText: String
     public let value: Double
@@ -101,10 +98,6 @@ public struct MeterProgressBarView: View {
         .allowsHitTesting(false)
     }
 }
-
-
-// MARK: - Init
-
 public extension MeterProgressBarView {
 
     init(
@@ -142,10 +135,6 @@ private extension MeterSettings {
             .formatted(date: .omitted, time: .shortened)
     }
 }
-
-
-// MARK: - Previews
-
 private func nineToFiveView(
     withProgress progressValue: Double,
     isEnabled: Bool = true,

@@ -37,10 +37,6 @@ public struct MeterDigitsView: View {
         }
         .shrinkableSingleLine()
     }
-
-
-    // MARK: - Layout views
-
     private var currencySymbolText: some View {
         Text(locale.currencySymbol ?? "$")
             .foregroundStyle(Color.white.opacity(isEnabled ? 0.7 : 0.45))
@@ -104,9 +100,6 @@ public struct MeterDigitsView: View {
         }
     }
 }
-
-// MARK: - Convenience init
-
 public extension MeterDigitsView {
 
     init(
@@ -122,9 +115,6 @@ public extension MeterDigitsView {
         )
     }
 }
-
-// MARK: - Previews
-
 #Preview {
     ScrollView {
         VStack {
