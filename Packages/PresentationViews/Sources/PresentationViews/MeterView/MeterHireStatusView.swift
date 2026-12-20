@@ -44,7 +44,7 @@ public struct MeterHireStatusView: View {
     }
 
     private var statusSymbolPrimaryColor: Color {
-        .redOne
+        .softRed
     }
 
     private var statusSymbolSecondaryColor: Color {

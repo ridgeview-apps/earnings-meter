@@ -8,7 +8,7 @@ public struct MeterProgressBarView: View {
     public let showTextLabels: Bool
     public let isEnabled: Bool
 
-    private let disabledFillColor = Color.redTwo
+    private let disabledFillColor = Color.translucentSoftRed
     private var clampedValue: Double { min(max(value, 0), 1) }
     private var hasProgress: Bool { clampedValue > 0 }
 
@@ -44,14 +44,14 @@ public struct MeterProgressBarView: View {
                         .fill(
                             LinearGradient(
                                 colors: isEnabled
-                                    ? [Color.redOne.opacity(0.7), Color.redOne]
+                                    ? [Color.softRed.opacity(0.7), Color.softRed]
                                     : [disabledFillColor.opacity(0.7), disabledFillColor],
                                 startPoint: .leading,
                                 endPoint: .trailing
                             )
                         )
                         .frame(width: proxy.size.width * clampedValue)
-                        .shadow(color: isEnabled ? Color.redOne.opacity(0.5) : .clear, radius: 3)
+                        .shadow(color: isEnabled ? Color.softRed.opacity(0.5) : .clear, radius: 3)
                 }
 
                 segmentMarks

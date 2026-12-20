@@ -26,7 +26,7 @@ struct RootScreen: View {
             earningsTodayTab
             accumulatedEarningsTab
         }
-        .tint(.redThree)
+        .tint(.strongRed)
         .task {
             showSettings = userPreferences.needsOnboarding
         }

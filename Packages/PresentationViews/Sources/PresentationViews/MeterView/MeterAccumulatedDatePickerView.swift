@@ -67,7 +67,7 @@ struct MeterAccumulatedDatePickerView: View {
         }
         .disabled(isTodaySelected)
         .buttonStyle(.bordered)
-        .tint(Color.redThree)
+        .tint(Color.strongRed)
         .confirmationDialog(
             Text(.meterDatePickerResetConfirmTitle),
             isPresented: $showResetConfirmation,

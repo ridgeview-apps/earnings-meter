@@ -81,7 +81,7 @@ struct MainWidgetView: View {
         borderedWidget {
             VStack(spacing: 12) {
                 CircularHireStatusGauge(reading: entry.reading)
-                    .tint(.redOne)
+                    .tint(.softRed)
                 MeterDigitsView(
                     reading: entry.reading,
                     style: .small,

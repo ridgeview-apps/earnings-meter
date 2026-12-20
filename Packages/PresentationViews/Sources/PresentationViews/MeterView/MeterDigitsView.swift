@@ -67,7 +67,7 @@ public struct MeterDigitsView: View {
     }
 
     private var amountForegroundColor: Color {
-        isEnabled ? .redOne : Color.redTwo.opacity(0.78)
+        isEnabled ? .softRed : Color.translucentSoftRed.opacity(0.78)
     }
 
     private var backgroundDigitOpacity: Double {

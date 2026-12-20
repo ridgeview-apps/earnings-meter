@@ -30,7 +30,7 @@ struct MeterScreen: View {
     }
     var body: some View {
         ZStack {
-            Color.adaptiveGreyOne
+            Color.adaptiveLightGrey
             meterView
                 .padding(.horizontal)
         }

@@ -102,7 +102,7 @@ private struct MeterCardStyle: ViewModifier {
         case .active:
             .black.opacity(0.22)
         case .completed:
-            Color.redOne.opacity(0.12)
+            Color.softRed.opacity(0.12)
         }
     }
 
