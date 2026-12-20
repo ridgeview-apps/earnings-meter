@@ -62,7 +62,7 @@ struct MainWidgetView: View {
             switch widgetFamily {
             case .systemSmall:
                 smallWidget
-            case .systemMedium, .systemLarge, .systemExtraLarge:
+            case .systemMedium, .systemLarge, .systemExtraLarge, .systemExtraLargePortrait:
                 mediumWidget
             case .accessoryCircular:
                 lockScreenSmallCircularWidget
