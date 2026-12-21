@@ -6,11 +6,11 @@ public extension Color {
         Color("Colors/\(colorName)", bundle: .module)
     }
 
-    static let redOne = assetCatalogColor(named: "redOne")
-    static let redTwo = assetCatalogColor(named: "redTwo")
-    static let redThree = assetCatalogColor(named: "redThree")
-    static let greyOne = assetCatalogColor(named: "greyOne")
-    static let adaptiveGreyOne = assetCatalogColor(named: "adaptiveGreyOne")
+    static let softRed = assetCatalogColor(named: "softRed")
+    static let translucentSoftRed = assetCatalogColor(named: "translucentSoftRed")
+    static let strongRed = assetCatalogColor(named: "strongRed")
+    static let lightGrey = assetCatalogColor(named: "lightGrey")
+    static let adaptiveLightGrey = assetCatalogColor(named: "adaptiveLightGrey")
     static let darkGrey1 = Color.rgb(62, 62, 62)
 
 

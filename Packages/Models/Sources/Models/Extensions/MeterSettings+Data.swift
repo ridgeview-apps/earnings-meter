@@ -46,8 +46,7 @@ private extension MeterSettings {
     }
 
     var businessDaysPerYear: Double {
-        // N.B. APPROXIMATELY!!!
-        // The app doesn't support public holidays or leap years (adds unnecessary complexity / not needed right now)
+        // Approximate: ignores public holidays and leap years.
         runAtWeekends ? 365.0 : 261.0
     }
 }

@@ -1,7 +1,7 @@
 import Shared
 import XCTest
 
-/// Closing the meter settings with unsaved changes. The returning user's rate is £400 a day, 07:00 to 15:00.
+/// The returning user's rate is £400 a day, 07:00 to 15:00.
 final class DiscardChangesTests: UITestCase {
 
     private var configuration: EarningsMeterUITestLaunchConfiguration {

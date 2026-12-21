@@ -26,7 +26,7 @@ struct RootScreen: View {
             earningsTodayTab
             accumulatedEarningsTab
         }
-        .tint(.redThree)
+        .tint(.strongRed)
         .task {
             showSettings = userPreferences.needsOnboarding
         }
@@ -64,10 +64,6 @@ struct RootScreen: View {
         .accessibilityIdentifier(AccessibilityID.Tab.accumulatedEarnings)
     }
 }
-
-
-// MARK: - Previews
-
 #Preview("Normal mode") {
     RootScreen()
         .previewWithUserPreferences(UserPreferencesStubs.nineToFiveMeter)

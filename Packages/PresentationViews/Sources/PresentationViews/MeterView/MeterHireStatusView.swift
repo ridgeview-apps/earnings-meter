@@ -2,9 +2,6 @@ import Models
 import SwiftUI
 
 public struct MeterHireStatusView: View {
-
-    // MARK: - Data types
-
     public enum Status: Equatable {
         case free
         case atWork
@@ -13,16 +10,9 @@ public struct MeterHireStatusView: View {
 
     @Environment(\.horizontalSizeClass) var horizontalSizeClass
     @Environment(\.pausesRepeatingAnimations) private var pausesRepeatingAnimations
-
-
-    // MARK: - Properties
-
     public let status: Status
     public let progressValue: Double
     public let showStatusText: Bool
-
-    // MARK: - Body
-
     public var body: some View {
         HStack(spacing: 6) {
             if showStatusText {
@@ -54,17 +44,13 @@ public struct MeterHireStatusView: View {
     }
 
     private var statusSymbolPrimaryColor: Color {
-        .redOne
+        .softRed
     }
 
     private var statusSymbolSecondaryColor: Color {
         .white.opacity(0.85)
     }
 }
-
-
-// MARK: - Convenience init
-
 public extension MeterHireStatusView {
 
     init(
@@ -77,9 +63,6 @@ public extension MeterHireStatusView {
     }
 
 }
-
-// MARK: - Hire status localized text
-
 public extension MeterHireStatusView.Status {
 
     var localizedStringResource: LocalizedStringResource {
@@ -101,10 +84,6 @@ public extension MeterReading {
         }
     }
 }
-
-
-// MARK: - Previews
-
 #Preview {
     VStack {
         MeterHireStatusView(reading: .working(amountEarned: 6, progress: 0.6))

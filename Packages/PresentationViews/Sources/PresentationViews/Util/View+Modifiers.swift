@@ -40,10 +40,7 @@ public extension View {
     }
 }
 
-// MARK: - Text fields
-
-// See: https://stackoverflow.com/questions/58200555/swiftui-add-clearbutton-to-textfield
-// Until SwiftUI supports clear button natively (if ever??)
+// SwiftUI's `TextField` has no clear button. Adapted from: https://stackoverflow.com/questions/58200555/swiftui-add-clearbutton-to-textfield
 public struct TextFieldClearButton: ViewModifier {
     @Binding var text: String
 
@@ -56,7 +53,7 @@ public struct TextFieldClearButton: ViewModifier {
             content
             Spacer()
             if !text.isEmpty {
-                // Tried using a Button here but it didn't work inside a form (hence onTapGesture instead)
+                // `onTapGesture` (not `Button`): a `Button` didn't work inside a `Form`.
                 Image(systemName: "multiply.circle.fill")
                     .foregroundColor(.secondary)
                     .opacity(text == "" ? 0 : 1)
@@ -72,8 +69,6 @@ public extension View {
     }
 }
 
-
-// MARK: - Previews
 
 public extension View {
     func styledPreview() -> some View {

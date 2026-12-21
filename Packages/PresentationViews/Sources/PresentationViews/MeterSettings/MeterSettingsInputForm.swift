@@ -18,10 +18,6 @@ public struct MeterSettingsInputForm {
     public var rateAmountFormat: FloatingPointFormatStyle<Double>
     public var calendar: Calendar
 }
-
-
-// MARK: - Form validation
-
 public extension MeterSettingsInputForm {
 
     enum ValidationError: Error {
@@ -81,10 +77,6 @@ public extension MeterSettingsInputForm {
         return .init(hour: hour, minute: minute)
     }
 }
-
-
-// MARK: - Welcome / Update states
-
 public extension MeterSettingsInputForm {
 
     static func welcomeMode(

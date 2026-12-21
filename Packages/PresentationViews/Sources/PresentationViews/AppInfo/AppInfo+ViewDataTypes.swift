@@ -1,4 +1,4 @@
-public enum AppInfo {}  // Namespace
+public enum AppInfo {}
 
 public extension AppInfo {
 

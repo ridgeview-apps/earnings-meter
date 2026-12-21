@@ -60,7 +60,7 @@ public struct AppInfoView: View {
                 }
             }
         }
-        .accentColor(Color.redThree)
+        .accentColor(Color.strongRed)
     }
 
     private var emailSubject: String {

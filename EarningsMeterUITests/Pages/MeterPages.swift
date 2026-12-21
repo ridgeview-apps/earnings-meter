@@ -1,7 +1,6 @@
 import Shared
 import XCTest
 
-/// The Earnings today tab.
 struct EarningsTodayPage: Page {
     let app: XCUIApplication
     // The meter has no List or ScrollView to identify, so its header stands in
@@ -17,7 +16,6 @@ struct EarningsTodayPage: Page {
     }
 }
 
-/// The Accumulated earnings tab.
 struct AccumulatedEarningsPage: Page {
     let app: XCUIApplication
     // The meter has no List or ScrollView to identify, so its header stands in

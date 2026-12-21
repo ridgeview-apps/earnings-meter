@@ -174,10 +174,10 @@ public struct MeterSettingsView: View {
         if shouldShowRateValidationError {
             HStack(spacing: 8) {
                 Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundColor(.redThree)
+                    .foregroundColor(.strongRed)
                 Text(.settingsRateValidationInvalidAmount)
                     .font(.footnote)
-                    .foregroundColor(.redThree)
+                    .foregroundColor(.strongRed)
                 Spacer()
             }
             .accessibilityIdentifier(AccessibilityID.MeterSettings.rateValidationError)
@@ -200,7 +200,7 @@ public struct MeterSettingsView: View {
         Toggle(isOn: $inputForm.runAtWeekends) {
             Text(.settingsRunAtWeekendsTitle)
         }
-        .toggleStyle(SwitchToggleStyle(tint: .redOne))
+        .toggleStyle(SwitchToggleStyle(tint: .softRed))
         .accessibilityHint(Text(.settingsRunAtWeekendsAccessibilityHint))
         .accessibilityIdentifier(AccessibilityID.MeterSettings.runAtWeekendsToggle)
     }
@@ -211,7 +211,7 @@ public struct MeterSettingsView: View {
 
     private var rateTextFieldBorderColor: Color {
         if shouldShowRateValidationError {
-            return .redThree
+            return .strongRed
         }
         return isRateTextFieldFocused ? .accentColor : Color.secondary.opacity(0.25)
     }
@@ -241,20 +241,20 @@ public struct MeterSettingsView: View {
         if !inputForm.hasValidWorkingHours {
             HStack(spacing: 8) {
                 Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundColor(.redThree)
+                    .foregroundColor(.strongRed)
                 Text(.settingsWorkingHoursInvalid)
                     .font(.footnote)
-                    .foregroundColor(.redThree)
+                    .foregroundColor(.strongRed)
                 Spacer()
             }
             .accessibilityIdentifier(AccessibilityID.MeterSettings.workingHoursInvalid)
         } else if inputForm.hasOvernightWorkingHours {
             HStack(spacing: 8) {
                 Image(systemName: "moon.stars.fill")
-                    .foregroundColor(.redThree)
+                    .foregroundColor(.strongRed)
                 Text(.settingsWorkingHoursOvernightInfo)
                     .font(.footnote)
-                    .foregroundColor(.redThree)
+                    .foregroundColor(.strongRed)
                 Spacer()
             }
             .accessibilityIdentifier(AccessibilityID.MeterSettings.workingHoursOvernight)

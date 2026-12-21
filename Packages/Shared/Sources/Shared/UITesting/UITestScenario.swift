@@ -2,10 +2,7 @@ import Foundation
 
 public typealias EarningsMeterUITestLaunchConfiguration = UITestLaunchConfiguration<UITestScenario>
 
-/// The state a UI test asks Earnings Meter to start with.
 public struct UITestScenario: Codable, Sendable {
-
-    /// What's saved on the device at launch.
     public enum Seed: String, Codable, Sendable {
         /// Nothing saved, so the app starts with the welcome form.
         case freshInstall

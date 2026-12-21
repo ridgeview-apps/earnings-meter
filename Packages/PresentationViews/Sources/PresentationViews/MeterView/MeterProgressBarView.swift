@@ -2,16 +2,13 @@ import Models
 import SwiftUI
 
 public struct MeterProgressBarView: View {
-
-    // MARK: - Properties
-
     public let leftLabelText: String
     public let rightLabelText: String
     public let value: Double
     public let showTextLabels: Bool
     public let isEnabled: Bool
 
-    private let disabledFillColor = Color.redTwo
+    private let disabledFillColor = Color.translucentSoftRed
     private var clampedValue: Double { min(max(value, 0), 1) }
     private var hasProgress: Bool { clampedValue > 0 }
 
@@ -47,14 +44,14 @@ public struct MeterProgressBarView: View {
                         .fill(
                             LinearGradient(
                                 colors: isEnabled
-                                    ? [Color.redOne.opacity(0.7), Color.redOne]
+                                    ? [Color.softRed.opacity(0.7), Color.softRed]
                                     : [disabledFillColor.opacity(0.7), disabledFillColor],
                                 startPoint: .leading,
                                 endPoint: .trailing
                             )
                         )
                         .frame(width: proxy.size.width * clampedValue)
-                        .shadow(color: isEnabled ? Color.redOne.opacity(0.5) : .clear, radius: 3)
+                        .shadow(color: isEnabled ? Color.softRed.opacity(0.5) : .clear, radius: 3)
                 }
 
                 segmentMarks
@@ -101,10 +98,6 @@ public struct MeterProgressBarView: View {
         .allowsHitTesting(false)
     }
 }
-
-
-// MARK: - Init
-
 public extension MeterProgressBarView {
 
     init(
@@ -142,10 +135,6 @@ private extension MeterSettings {
             .formatted(date: .omitted, time: .shortened)
     }
 }
-
-
-// MARK: - Previews
-
 private func nineToFiveView(
     withProgress progressValue: Double,
     isEnabled: Bool = true,

@@ -1,7 +1,7 @@
 import Foundation
 import Models
 
-public enum ModelStubs {}  // Namespace
+public enum ModelStubs {}
 
 public extension ModelStubs {
 

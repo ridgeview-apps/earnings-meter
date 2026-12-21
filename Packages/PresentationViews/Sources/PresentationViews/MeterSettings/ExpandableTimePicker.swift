@@ -34,10 +34,6 @@ struct ExpandableTimePicker: View {
         .accessibilityIdentifier(accessibilityIdentifier)
     }
 }
-
-
-// MARK: - Previews
-
 private struct WrapperView: View {
 
     @State var selectedTime: Date = .distantPast

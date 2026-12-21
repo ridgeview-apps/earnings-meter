@@ -1,7 +1,6 @@
 import Shared
 import XCTest
 
-/// The App Store screenshots, captured by `fastlane snapshot`.
 final class ScreenshotTests: ScreenshotTestCase {
 
     private func configuration(seed: UITestScenario.Seed) -> EarningsMeterUITestLaunchConfiguration {
